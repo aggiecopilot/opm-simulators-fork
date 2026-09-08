@@ -1,0 +1,253 @@
+<title>零偏 VSP 光纤 FWI 数据清单</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Noto+Sans+SC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --paper:#F6F8F7;
+  --paper-2:#EDF1F0;
+  --ink:#1C2A30;
+  --ink-2:#4B5B63;
+  --ink-3:#7C8A91;
+  --rule:#D6DDDC;
+  --accent:#1B5C78;
+  --accent-soft:#DCE9EF;
+  --amber:#9A5B12;
+  --amber-soft:#F6E9D3;
+  --mono-bg:#E7EDEC;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#131A1E;
+    --paper-2:#1A2329;
+    --ink:#E6ECEE;
+    --ink-2:#B3BFC5;
+    --ink-3:#7F8E95;
+    --rule:#2B373E;
+    --accent:#7FB8D2;
+    --accent-soft:#1B2E38;
+    --amber:#E0A85C;
+    --amber-soft:#3A2B14;
+    --mono-bg:#1F2B31;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#131A1E;
+  --paper-2:#1A2329;
+  --ink:#E6ECEE;
+  --ink-2:#B3BFC5;
+  --ink-3:#7F8E95;
+  --rule:#2B373E;
+  --accent:#7FB8D2;
+  --accent-soft:#1B2E38;
+  --amber:#E0A85C;
+  --amber-soft:#3A2B14;
+  --mono-bg:#1F2B31;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  font-size:16px;line-height:1.75;
+}
+.page{max-width:76ch;margin:0 auto;padding:56px 24px 96px}
+h1,h2,h3{font-family:"Noto Serif SC","Songti SC","SimSun",serif;text-wrap:balance;margin:0}
+h1{font-size:2rem;font-weight:700;line-height:1.3}
+h2{font-size:1.35rem;font-weight:700;margin-top:56px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+h3{font-size:1.05rem;font-weight:700;margin-top:32px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+p{margin:14px 0}
+.eyebrow{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.lede{color:var(--ink-2);font-size:1.02rem;margin-top:16px}
+.meta{display:flex;gap:24px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid var(--rule);font-size:.85rem;color:var(--ink-3)}
+.meta span b{color:var(--ink-2);font-weight:500}
+.tag{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.7rem;letter-spacing:.08em;padding:2px 8px;border-radius:3px;font-weight:500}
+.tag.must{background:var(--amber-soft);color:var(--amber)}
+.tag.opt{background:var(--accent-soft);color:var(--accent)}
+.figure{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:center;margin:28px 0;padding:20px;background:var(--paper-2);border-left:3px solid var(--accent)}
+.figure svg{width:100%;height:auto;display:block}
+.figure p{margin:6px 0;font-size:.95rem;color:var(--ink-2)}
+.figure p strong{color:var(--ink)}
+@media (max-width:560px){.figure{grid-template-columns:1fr}}
+.callout{margin:20px 0;padding:14px 18px;background:var(--accent-soft);border-radius:4px;color:var(--ink);font-size:.95rem}
+.callout b{color:var(--accent)}
+.tablewrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:500;color:var(--ink-3);font-size:.8rem;letter-spacing:.06em;border-bottom:1px solid var(--ink-2)}
+td:first-child{white-space:nowrap;font-weight:500;width:34%}
+code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.86em;background:var(--mono-bg);padding:1px 6px;border-radius:3px;color:var(--ink)}
+ol,ul{padding-left:1.4em;margin:12px 0}
+li{margin:6px 0}
+li::marker{color:var(--accent);font-family:"IBM Plex Mono",monospace}
+.goals{counter-reset:g;list-style:none;padding:0;margin:16px 0}
+.goals li{display:grid;grid-template-columns:2.2em 1fr;gap:8px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.goals li::before{counter-increment:g;content:counter(g,decimal-leading-zero);font-family:"IBM Plex Mono",monospace;color:var(--accent);font-size:.85rem;padding-top:3px}
+.foot{margin-top:64px;padding-top:16px;border-top:1px solid var(--rule);font-size:.82rem;color:var(--ink-3)}
+</style>
+
+<div class="page">
+  <div class="eyebrow">Zero-offset VSP · DAS · FWI</div>
+  <h1>零偏 VSP 光纤（DAS）数据 FWI<br>所需数据清单与格式</h1>
+  <p class="lede">用于向数据方说明：做零偏 VSP 光纤数据的全波形反演，需要提供哪些数据、什么格式、以及处理目标是什么。</p>
+  <div class="meta">
+    <span><b>数据类型</b> 井中 DAS 炮集 + 井筒 + 测井</span>
+    <span><b>主要目标</b> 近井 Vp 模型</span>
+    <span><b>日期</b> 2026-09</span>
+  </div>
+
+  <h2>1. 背景与处理目标</h2>
+
+  <div class="figure">
+    <svg viewBox="0 0 200 230" role="img" aria-label="零偏 VSP 示意图：震源位于井口附近，DAS 光纤沿井分布">
+      <rect x="0" y="0" width="200" height="230" fill="none"/>
+      <line x1="10" y1="40" x2="190" y2="40" stroke="var(--ink-2)" stroke-width="1.5"/>
+      <polygon points="118,40 132,26 146,40" fill="var(--amber)"/>
+      <text x="132" y="20" font-size="9" text-anchor="middle" fill="var(--ink-2)" font-family="IBM Plex Mono, monospace">震源</text>
+      <text x="118" y="54" font-size="8" text-anchor="middle" fill="var(--ink-3)" font-family="IBM Plex Mono, monospace">offset ≈ 0</text>
+      <rect x="96" y="40" width="10" height="180" fill="var(--paper)" stroke="var(--ink-2)" stroke-width="1"/>
+      <line x1="101" y1="40" x2="101" y2="220" stroke="var(--accent)" stroke-width="2"/>
+      <g fill="var(--accent)">
+        <circle cx="101" cy="60" r="2.4"/><circle cx="101" cy="80" r="2.4"/><circle cx="101" cy="100" r="2.4"/>
+        <circle cx="101" cy="120" r="2.4"/><circle cx="101" cy="140" r="2.4"/><circle cx="101" cy="160" r="2.4"/>
+        <circle cx="101" cy="180" r="2.4"/><circle cx="101" cy="200" r="2.4"/>
+      </g>
+      <text x="112" y="130" font-size="9" fill="var(--accent)" font-family="IBM Plex Mono, monospace">DAS</text>
+      <text x="112" y="141" font-size="9" fill="var(--accent)" font-family="IBM Plex Mono, monospace">通道</text>
+      <line x1="30" y1="60" x2="30" y2="200" stroke="var(--ink-3)" stroke-width="1"/>
+      <line x1="26" y1="60" x2="34" y2="60" stroke="var(--ink-3)" stroke-width="1"/>
+      <line x1="26" y1="200" x2="34" y2="200" stroke="var(--ink-3)" stroke-width="1"/>
+      <text x="38" y="133" font-size="8" fill="var(--ink-3)" font-family="IBM Plex Mono, monospace">MD</text>
+      <path d="M 10 110 Q 100 100 190 118" fill="none" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 3"/>
+      <path d="M 10 165 Q 100 172 190 160" fill="none" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 3"/>
+    </svg>
+    <div>
+      <p><strong>零偏（零偏移距）VSP</strong>：震源置于井口附近，偏移距接近零，一般在几十米以内。井中沿光缆的每个 DAS 通道作为检波点记录。</p>
+      <p>与之相对的是 <strong>walkaway VSP</strong>，震源在地面沿测线以多个偏移距激发。</p>
+    </div>
+  </div>
+
+  <p>零偏 VSP 的照明角度很窄，用它做全波形反演（FWI）能可靠约束的主要是<strong>近井纵波速度 Vp</strong>，横向分辨和各向异性参数难以约束。</p>
+
+  <h3>处理目标（建议）</h3>
+  <ol class="goals">
+    <li><span>近井 Vp 速度模型，一维为主，视数据情况扩展到近井二维</span></li>
+    <li><span>视信噪比和频带情况扩展到 Q（衰减）估计</span></li>
+    <li><span>若同时提供 walkaway 或多偏移距炮，可进一步尝试 VTI 各向异性参数</span></li>
+  </ol>
+
+  <div class="callout"><b>建议</b> 如有 walkaway、多方位或多偏移距的炮，请一并提供，对 FWI 帮助很大。</div>
+
+  <h3>光纤（DAS）数据的特殊性</h3>
+  <p>DAS 记录的是沿光纤轴向的<strong>应变或应变率</strong>，不是质点速度；存在标距长度（gauge length）效应和 cos²θ 方向敏感性；通道号到井深的映射需要标定。这些直接影响正演算子和目标函数的定义，因此下面清单中的采集参数必须齐全。</p>
+
+  <h2>2. 数据清单</h2>
+
+  <h3>2.1 DAS 原始炮集 <span class="tag must">必需</span></h3>
+  <div class="tablewrap"><table>
+    <tr><th>项目</th><th>要求</th></tr>
+    <tr><td>内容</td><td>每炮每道，未叠加、未去噪的原始记录</td></tr>
+    <tr><td>附加版本</td><td>预处理版本（去噪、上下行波分离后），并说明处理流程</td></tr>
+    <tr><td>格式</td><td>优先 <code>SEG-Y</code>（Rev 1 或 Rev 2）；原始 <code>HDF5</code> / <code>TDMS</code> / <code>SEG-D</code> 也可接受</td></tr>
+    <tr><td>道头必填</td><td>炮点坐标（x, y, z）、通道号、接收深度（MD）、偏移距、采样间隔、记录起始时间</td></tr>
+    <tr><td>说明文件</td><td>道头字节位置说明（哪个字节存哪个量）</td></tr>
+  </table></div>
+
+  <h3>2.2 DAS 采集参数 <span class="tag must">必需</span></h3>
+  <div class="tablewrap"><table>
+    <tr><th>参数</th><th>说明</th></tr>
+    <tr><td>采样率 / 记录长度</td><td>时间采样间隔（ms）与每炮记录长度（s）</td></tr>
+    <tr><td>通道间距</td><td>空间采样间隔（m）</td></tr>
+    <tr><td>标距长度 gauge length</td><td>单位 m</td></tr>
+    <tr><td>脉冲重复频率</td><td>解调仪脉冲频率（kHz）</td></tr>
+    <tr><td>解调仪型号与厂商</td><td>含固件或软件版本</td></tr>
+    <tr><td>物理量</td><td>应变还是应变率，单位，是否做过积分或微分</td></tr>
+    <tr><td>增益与极性</td><td>增益设置，压缩为正还是为负</td></tr>
+    <tr><td>光缆安装方式</td><td>套管外固井、油管内、井下电缆等；光纤类型（单模 / 增强型）</td></tr>
+    <tr><td>耦合情况</td><td>已知的耦合不良井段</td></tr>
+  </table></div>
+
+  <h3>2.3 震源信息 <span class="tag must">必需</span></h3>
+  <div class="tablewrap"><table>
+    <tr><th>参数</th><th>说明</th></tr>
+    <tr><td>震源类型</td><td>可控震源 / 气枪 / 炸药等</td></tr>
+    <tr><td>炮点坐标</td><td>每炮 x, y, z（相对井口或统一坐标系），以及偏移距</td></tr>
+    <tr><td>扫描参数</td><td>起止频率、扫描长度、斜坡（taper）、扫描类型</td></tr>
+    <tr><td>子波</td><td>pilot 扫描信号或相关后的子波（<code>SEG-Y</code> 或 <code>ASCII</code>）</td></tr>
+    <tr><td>起爆时刻</td><td>每炮的绝对时间或与 DAS 记录的同步方式</td></tr>
+    <tr><td>叠加次数</td><td>每个炮点的重复激发次数，最好提供单次激发记录</td></tr>
+  </table></div>
+
+  <h3>2.4 井信息 <span class="tag must">必需</span></h3>
+  <div class="tablewrap"><table>
+    <tr><th>项目</th><th>格式</th></tr>
+    <tr><td>井轨迹（测斜）</td><td>MD、TVD、x、y、井斜、方位（<code>CSV</code> 或 <code>Excel</code>）</td></tr>
+    <tr><td>井口坐标与高程</td><td>地面高程、补心高（KB）、坐标系</td></tr>
+    <tr><td>套管程序</td><td>各层套管深度与尺寸</td></tr>
+    <tr><td>光缆下入深度</td><td>光缆顶、底深度及沿井长度</td></tr>
+    <tr><td>通道到深度标定</td><td>标定方法（tap test、已知层位、套管接箍等）与标定表</td></tr>
+  </table></div>
+
+  <h3>2.5 测井曲线 <span class="tag must">必需</span> <code>LAS</code></h3>
+  <ul>
+    <li>声波 DT（纵波）和 DTS（横波，如有）</li>
+    <li>密度</li>
+    <li>伽马</li>
+    <li>井径</li>
+    <li>井温（用于光纤温度效应评估）</li>
+  </ul>
+  <p>用途：建立初始模型，验证反演结果。</p>
+
+  <h3>2.6 初始模型 <span class="tag must">必需</span></h3>
+  <ul>
+    <li>checkshot 时深关系</li>
+    <li>层速度或区间速度</li>
+    <li>过井的地面地震速度体或叠加速度（<code>SEG-Y</code> 或 <code>ASCII</code>）</li>
+    <li>地质分层与层位深度</li>
+  </ul>
+
+  <h3>2.7 辅助资料 <span class="tag opt">建议</span></h3>
+  <ul>
+    <li>观测系统文件（<code>SPS</code> 或 <code>UKOOA P1/90</code>）</li>
+    <li>静校正量</li>
+    <li>无炮时的背景噪声记录（评估信噪比与噪声特征）</li>
+    <li>现场采集报告与观测者日志</li>
+  </ul>
+
+  <h3>2.8 已有成果 <span class="tag opt">建议，用于对比</span></h3>
+  <ul>
+    <li>现有 VSP 处理结果：走廊叠加、上行波场、下行波场</li>
+    <li>过井地面地震剖面（叠后或叠前偏移）</li>
+    <li>已有的速度分析或 Q 估计结果</li>
+  </ul>
+
+  <h3>2.9 元数据 <span class="tag must">必需</span></h3>
+  <ul>
+    <li>坐标系与投影参数</li>
+    <li>单位制（米制 / 英制）</li>
+    <li>时间基准与同步方式</li>
+    <li>极性约定</li>
+    <li>已做过的处理流程记录</li>
+  </ul>
+
+  <h2>3. 交付格式汇总</h2>
+  <div class="tablewrap"><table>
+    <tr><th>数据类型</th><th>首选格式</th><th>备选格式</th></tr>
+    <tr><td>DAS 炮集</td><td><code>SEG-Y</code></td><td><code>HDF5</code>、<code>TDMS</code>、<code>SEG-D</code></td></tr>
+    <tr><td>子波 / pilot</td><td><code>SEG-Y</code></td><td><code>ASCII</code></td></tr>
+    <tr><td>测井曲线</td><td><code>LAS</code></td><td><code>CSV</code></td></tr>
+    <tr><td>井轨迹 / 标定表</td><td><code>CSV</code></td><td><code>Excel</code></td></tr>
+    <tr><td>观测系统</td><td><code>SPS</code></td><td><code>UKOOA</code></td></tr>
+    <tr><td>速度体 / 层位</td><td><code>SEG-Y</code></td><td><code>ASCII</code></td></tr>
+    <tr><td>参数与说明</td><td><code>PDF</code> 或 <code>Markdown</code></td><td><code>Word</code></td></tr>
+  </table></div>
+
+  <h2>4. 数据评估要点</h2>
+  <p>拿到数据后先做以下评估，再确定反演流程：</p>
+  <ol>
+    <li>信噪比与有效频带（按炮、按深度段统计）</li>
+    <li>通道到深度标定的准确性（对比套管接箍、已知层位）</li>
+    <li>直达波初至质量，用于初始模型校核与走时反演</li>
+    <li>光纤耦合情况与异常道</li>
+    <li>与 checkshot、声波测井的一致性</li>
+  </ol>
+
+  <div class="foot">零偏 VSP 光纤 FWI 数据清单 · 2026-09</div>
+</div>
